@@ -1,0 +1,41 @@
+<svg width="943" height="1101" viewBox="0 0 943 1101" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_f_8_590)">
+<g clip-path="url(#clip0_8_590)">
+<rect x="257.059" y="827.904" width="571.29" height="406.25" rx="22.9906" transform="rotate(-87.7376 257.059 827.904)" fill="#0D0A2C"/>
+<g filter="url(#filter1_f_8_590)">
+<path d="M439.745 620.74C357.877 465.203 197.624 305.095 192.459 242.855C183.211 131.421 497.881 160.095 605.927 281.827C707.313 396.055 785.378 1164.24 578.806 968.327C468.906 864.099 509.418 753.11 439.745 620.74Z" fill="#5D81FF"/>
+</g>
+<g filter="url(#filter2_f_8_590)">
+<path d="M537.644 524.238C464.044 378.416 319.768 228.418 315.201 170.026C307.023 65.4804 590.735 91.9303 687.988 205.995C779.248 313.029 848.532 1033.7 662.539 850.177C563.588 752.539 600.28 648.339 537.644 524.238Z" fill="#E406B5"/>
+</g>
+<g filter="url(#filter3_f_8_590)">
+<path d="M735.261 684.153C702.748 715.781 462.602 456.718 369.787 300.812C276.973 144.905 475.693 186.52 583.782 322.374C673.747 435.449 767.773 652.526 735.261 684.153Z" fill="#FF99A2"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_8_590" x="-3.05313e-05" y="0" width="942.604" height="1101" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="128.472" result="effect1_foregroundBlur_8_590"/>
+</filter>
+<filter id="filter1_f_8_590" x="-53.7127" y="-72.8906" width="1008.31" height="1319.01" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="122.931" result="effect1_foregroundBlur_8_590"/>
+</filter>
+<filter id="filter2_f_8_590" x="148.401" y="-62.2499" width="798.094" height="1108.82" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="83.2757" result="effect1_foregroundBlur_8_590"/>
+</filter>
+<filter id="filter3_f_8_590" x="218.822" y="73.9628" width="649.966" height="739.792" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="63.4482" result="effect1_foregroundBlur_8_590"/>
+</filter>
+<clipPath id="clip0_8_590">
+<rect x="257.059" y="827.904" width="571.29" height="406.25" rx="22.9906" transform="rotate(-87.7376 257.059 827.904)" fill="white"/>
+</clipPath>
+</defs>
+</svg>

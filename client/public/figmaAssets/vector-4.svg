@@ -1,0 +1,12 @@
+<svg width="385" height="416" viewBox="0 0 385 416" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_f_0_5)">
+<path d="M134.713 139.222C165.783 106.848 199.267 96.3875 252.07 102.559C359.04 115.06 167.984 392.553 120.322 293.911C90.2705 231.715 95.0285 180.573 134.713 139.222Z" fill="#0011E0"/>
+</g>
+<defs>
+<filter id="filter0_f_0_5" x="-0.000160547" y="-3.82254e-05" width="385" height="415.948" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="50.3333" result="effect1_foregroundBlur_0_5"/>
+</filter>
+</defs>
+</svg>
