@@ -1,15 +1,16 @@
 import React, { useState } from "react";
+import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 
 const navigationItems = [
-  { label: "HOME", active: true },
-  { label: "ABOUT US", active: false },
-  { label: "YOUR GUIDE", active: false },
-  { label: "GAMES", active: false },
-  { label: "PLAYER PROFILES", active: false },
-  { label: "CONTACT US", active: false },
+  { label: "HOME", path: "/" },
+  { label: "ABOUT US", path: "/about" },
+  { label: "YOUR GUIDE", path: "/guides" },
+  { label: "GAMES", path: "/games" },
+  { label: "PLAYER PROFILES", path: "/players" },
+  { label: "CONTACT US", path: "/contact" },
 ];
 
 const gameCategories = [
@@ -87,17 +88,9 @@ const upcomingMatches = [
 ];
 
 export const HomeWithHero = (): JSX.Element => {
-  const [activeNavItem, setActiveNavItem] = useState("HOME");
+  const [location] = useLocation();
   const [selectedGameCategory, setSelectedGameCategory] = useState("");
   const { toast } = useToast();
-
-  const handleNavigationClick = (label: string) => {
-    setActiveNavItem(label);
-    toast({
-      title: `Navigating to ${label}`,
-      description: `${label} section will be available soon!`,
-    });
-  };
 
   const handleGameCategoryClick = (category: string) => {
     setSelectedGameCategory(category);
@@ -172,19 +165,19 @@ export const HomeWithHero = (): JSX.Element => {
 
           <nav className="flex items-center gap-8">
             {navigationItems.map((item, index) => (
-              <Button
-                key={index}
-                variant="ghost"
-                onClick={() => handleNavigationClick(item.label)}
-                data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-                className={`h-auto px-4 py-1 text-[26px] font-medium [font-family:'Smooch_Sans',Helvetica] transition-all duration-200 hover:scale-105 cursor-pointer ${
-                  activeNavItem === item.label
-                    ? "text-white border-b border-white [text-shadow:0px_0px_14px_100px_#ffffff]"
-                    : "text-[#ffffffb2] hover:text-white"
-                }`}
-              >
-                {item.label}
-              </Button>
+              <Link key={index} href={item.path}>
+                <Button
+                  variant="ghost"
+                  data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+                  className={`h-auto px-4 py-1 text-[26px] font-medium [font-family:'Smooch_Sans',Helvetica] transition-all duration-200 hover:scale-105 cursor-pointer ${
+                    location === item.path
+                      ? "text-white border-b border-white [text-shadow:0px_0px_14px_100px_#ffffff]"
+                      : "text-[#ffffffb2] hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </Button>
+              </Link>
             ))}
           </nav>
         </header>
@@ -231,20 +224,21 @@ export const HomeWithHero = (): JSX.Element => {
             guides, insider profiles, and up-to-the-minute updates.
           </p>
 
-          <Button 
-            onClick={handleDiscoverClick}
-            data-testid="button-discover"
-            className="h-auto bg-transparent border-0 p-0 relative transition-transform duration-200 hover:scale-105 cursor-pointer"
-          >
-            <img
-              className="w-[282.25px] h-[81.25px]"
-              alt="Discover button"
-              src="/figmaAssets/vector-29.svg"
-            />
-            <span className="absolute inset-0 flex items-center justify-center text-white text-[16.8px] [font-family:'Venus_Rising-Regular',Helvetica] font-normal tracking-[0] leading-[22.3px]">
-              Discover
-            </span>
-          </Button>
+          <Link href="/games">
+            <Button 
+              data-testid="button-discover"
+              className="h-auto bg-transparent border-0 p-0 relative transition-transform duration-200 hover:scale-105 cursor-pointer"
+            >
+              <img
+                className="w-[282.25px] h-[81.25px]"
+                alt="Discover button"
+                src="/figmaAssets/vector-29.svg"
+              />
+              <span className="absolute inset-0 flex items-center justify-center text-white text-[16.8px] [font-family:'Venus_Rising-Regular',Helvetica] font-normal tracking-[0] leading-[22.3px]">
+                Discover
+              </span>
+            </Button>
+          </Link>
         </section>
 
         {/* Who Are We Section */}
@@ -275,11 +269,11 @@ export const HomeWithHero = (): JSX.Element => {
                   enthusiastic newcomers to seasoned veterans.
                 </span>
               </p>
-              <Button 
-                onClick={handleLearnMoreClick}
-                data-testid="button-learn-more"
-                className="h-auto bg-transparent border-0 p-0 relative transition-transform duration-200 hover:scale-105 cursor-pointer"
-              >
+              <Link href="/about">
+                <Button 
+                  data-testid="button-learn-more"
+                  className="h-auto bg-transparent border-0 p-0 relative transition-transform duration-200 hover:scale-105 cursor-pointer"
+                >
                 <img
                   className="w-[282.25px] h-[81.25px]"
                   alt="Learn More button"
@@ -289,6 +283,7 @@ export const HomeWithHero = (): JSX.Element => {
                   Learn More
                 </span>
               </Button>
+              </Link>
             </div>
           </div>
         </section>
@@ -314,20 +309,21 @@ export const HomeWithHero = (): JSX.Element => {
                   games, to help you become your true, passionate successful
                   self way faster than the ones before!
                 </p>
-                <Button 
-                  onClick={() => toast({ title: "Esports Guides", description: "Browse comprehensive gaming guides and tutorials" })}
-                  data-testid="button-discover-guides"
-                  className="h-auto bg-transparent border-0 p-0 relative transition-transform duration-200 hover:scale-105 cursor-pointer"
-                >
-                  <img
-                    className="w-[282.25px] h-[81.25px]"
-                    alt="Discover Guides button"
-                    src="/figmaAssets/vector-30-9.svg"
-                  />
-                  <span className="absolute inset-0 flex items-center justify-center text-white text-[15.3px] [font-family:'Venus_Rising-Regular',Helvetica] font-normal text-center tracking-[0] leading-[20.4px]">
-                    Discover Guides
-                  </span>
-                </Button>
+                <Link href="/guides">
+                  <Button 
+                    data-testid="button-discover-guides"
+                    className="h-auto bg-transparent border-0 p-0 relative transition-transform duration-200 hover:scale-105 cursor-pointer"
+                  >
+                    <img
+                      className="w-[282.25px] h-[81.25px]"
+                      alt="Discover Guides button"
+                      src="/figmaAssets/vector-30-9.svg"
+                    />
+                    <span className="absolute inset-0 flex items-center justify-center text-white text-[15.3px] [font-family:'Venus_Rising-Regular',Helvetica] font-normal text-center tracking-[0] leading-[20.4px]">
+                      Discover Guides
+                    </span>
+                  </Button>
+                </Link>
               </div>
             </CardContent>
           </Card>
@@ -579,19 +575,19 @@ export const HomeWithHero = (): JSX.Element => {
 
               <nav className="flex justify-center gap-8">
                 {navigationItems.map((item, index) => (
-                  <Button
-                    key={index}
-                    variant="ghost"
-                    onClick={() => handleNavigationClick(item.label)}
-                    data-testid={`footer-nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-                    className={`h-auto px-4 py-1 text-[26px] [font-family:'Smooch_Sans',Helvetica] font-medium cursor-pointer hover:scale-105 transition-all duration-200 ${
-                      activeNavItem === item.label
-                        ? "text-white border-b border-white [text-shadow:0px_0px_14px_100px_#ffffff]"
-                        : "text-[#ffffffb2] hover:text-white"
-                    }`}
-                  >
-                    {item.label}
-                  </Button>
+                  <Link key={index} href={item.path}>
+                    <Button
+                      variant="ghost"
+                      data-testid={`footer-nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+                      className={`h-auto px-4 py-1 text-[26px] [font-family:'Smooch_Sans',Helvetica] font-medium cursor-pointer hover:scale-105 transition-all duration-200 ${
+                        location === item.path
+                          ? "text-white border-b border-white [text-shadow:0px_0px_14px_100px_#ffffff]"
+                          : "text-[#ffffffb2] hover:text-white"
+                      }`}
+                    >
+                      {item.label}
+                    </Button>
+                  </Link>
                 ))}
               </nav>
             </div>
